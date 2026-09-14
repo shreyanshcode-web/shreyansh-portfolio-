@@ -35,16 +35,16 @@ const nouns = [
 ];
 
 const colors = [
-  "#60a5fa",
   "#f87171",
-  "#4ade80",
-  "#facc15",
-  "#c084fc",
-  "#fb923c",
+  "#ef4444",
+  "#dc2626",
+  "#b91c1c",
   "#f43f5e",
-  "#818cf8",
-  "#22d3ee",
-  "#a3e635",
+  "#e11d48",
+  "#fb7185",
+  "#fca5a5",
+  "#ff6b6b",
+  "#c53030",
 ];
 
 const randomPicker = <T>(items: T[]): (() => T) => {

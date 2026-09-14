@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="533" viewBox="0 0 800 533">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a3d3a"/>
+      <stop offset="0.5" stop-color="#126e63"/>
+      <stop offset="1" stop-color="#1fa88f"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="533" fill="url(#g)"/>
+  <text x="400" y="240" font-family="Arial, sans-serif" font-size="120" text-anchor="middle">🧠</text>
+  <text x="400" y="360" font-family="Arial, sans-serif" font-size="52" font-weight="bold" fill="#ffffff" text-anchor="middle">Adaptive Learning Engine</text>
+  <text x="400" y="420" font-family="Arial, sans-serif" font-size="26" fill="#bcefe4" text-anchor="middle">Personalized by User Behavior</text>
+</svg>
