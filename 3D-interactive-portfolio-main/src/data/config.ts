@@ -23,7 +23,11 @@ const config = {
   ],
   author: "Shreyansh Singh",
   email: "shreyansh.singh.20.12.2005@gmail.com",
-  site: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+  site:
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000"),
+  apiUrl:
+    process.env.NEXT_PUBLIC_API_URL || "https://shreyansh-portfolio-api.onrender.com",
 
   get ogImg() {
     return this.site + "/assets/seo/og-image.png";

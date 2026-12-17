@@ -22,7 +22,7 @@ const ContactForm = () => {
     e.preventDefault();
     setLoading(true);
     try {
-      const res = await fetch("/api/send", {
+      let res = await fetch("/api/send", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -33,8 +33,26 @@ const ContactForm = () => {
           message,
         }),
       });
+      if (!res.ok) {
+        const isLocal = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+        const fallbackBase = (
+          process.env.NEXT_PUBLIC_API_URL ||
+          (isLocal ? "http://localhost:8000" : "https://shreyansh-portfolio-api.onrender.com")
+        ).replace(/\/$/, "");
+        res = await fetch(`${fallbackBase}/api/contact`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            fullName,
+            email,
+            message,
+          }),
+        });
+      }
       const data = await res.json();
-      if (data.error) throw new Error(data.error);
+      if (!res.ok || data.error) throw new Error(data.error || "Request failed");
       toast({
         title: "Thank you!",
         description: "I'll get back to you as soon as possible.",

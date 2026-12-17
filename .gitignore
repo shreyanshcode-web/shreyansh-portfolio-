@@ -1,0 +1,14 @@
+node_modules/
+backend/node_modules/
+3D-interactive-portfolio-main/node_modules/
+3D-interactive-portfolio-main/.next/
+3D-interactive-portfolio-main/out/
+3D-interactive-portfolio-main/.vercel/
+
+.env
+.env.*
+!.env.example
+
+*.log
+.DS_Store
+.claude/
