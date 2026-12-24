@@ -1,43 +1,59 @@
 const config = {
-  title: "Shreyansh Singh | Aspiring Data Scientist | Python Developer",
+  title: "Shreyansh Singh | AI/ML Engineer · Agentic AI · Full-Stack Developer",
   description: {
-    long: "Computer Science undergraduate with hands-on project experience in Python, data processing pipelines, API integration, and automation. Skilled in building AI-driven applications for financial analysis, recommendation systems, and developer productivity tools.",
+    long: "B.Tech Computer Science & Engineering undergraduate (Expected 2028) building autonomous LLM agent harnesses, bitemporal graph-memory systems, applied ML/geospatial pipelines, and 20+ production Vercel web applications. Certified across Oracle Cloud/AI, Google ADK, Neo4j, and Cisco Cybersecurity.",
     short:
-      "Aspiring Data Scientist and Python Developer focused on data processing, API integration, automation, and AI-driven applications.",
+      "AI/ML Engineer, Agentic AI Developer, and Full-Stack Builder — 20+ live apps, interactive project sandbox, and 15 verified certifications.",
   },
   keywords: [
-    "SHREYANSH SINGH",
+    "Shreyansh Singh",
     "Shreyansh Singh portfolio",
-    "portfolio",
-    "Aspiring Data Scientist",
-    "Python Developer",
-    "Data Processing",
-    "API Integration",
-    "Automation",
+    "AI/ML Engineer",
+    "Agentic AI",
+    "Full-Stack Developer",
+    "Data Scientist",
+    "Python",
+    "Next.js",
+    "FastAPI",
     "Machine Learning",
-    "AI",
-    "Oracle Cloud Data Science",
-    "Neo4j",
+    "LLM",
+    "MCP",
+    "Graph Memory",
+    "Oracle Certified",
+    "Google ADK",
+    "Neo4j Certified Professional",
+    "Cisco Cybersecurity",
+    "PLE-Graph-Harness",
     "VentureIQ",
-    "PROACT Agent",
+    "CivicPulse",
+    "Viraasat",
+    "OptiDoc",
   ],
   author: "Shreyansh Singh",
   email: "shreyansh.singh.20.12.2005@gmail.com",
+  phone: "+91 9453359700",
+  location: "Kanpur, Uttar Pradesh, India",
   site:
     process.env.NEXT_PUBLIC_SITE_URL ||
-    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000"),
+    (process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "https://shreyansh-portfolio-web-ten.vercel.app"),
   apiUrl:
     process.env.NEXT_PUBLIC_API_URL || "https://shreyansh-portfolio-api.onrender.com",
+  resumeUrl: "/resume/Shreyansh_Singh_Resume_ATS.pdf",
 
   get ogImg() {
-    return this.site + "/assets/seo/og-image.png";
+    return this.site + "/assets/projects-screenshots/ple-3d-studio.webp";
   },
   social: {
-    twitter: "",
+    github: "https://github.com/shreyanshcode-web",
     linkedin: "https://www.linkedin.com/in/shreyansh-singh-7-7-7-7-7-7-/",
+    leetcode: "https://leetcode.com/u/shreyanshcode-web/",
+    medium: "https://medium.com/@snghsher1",
+    substack: "https://substack.com/@shreyanshsingh7777",
+    twitter: "",
     instagram: "",
     facebook: "",
-    github: "https://github.com/shreyanshcode-web",
   },
 };
 export { config };

@@ -6,6 +6,18 @@ body {
   scroll-behavior: smooth;
 }
 
+/* Native modal scroll containment (Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(2, 6, 23, 0.78);
+  backdrop-filter: blur(8px);
+}
+
 @layer base {
   :root {
     --background: 0 0% 98%;
@@ -71,4 +83,26 @@ body {
   body {
     @apply bg-background text-foreground;
   }
+}
+
+/* Subtle glass card hover lift */
+.portfolio-glass {
+  background: hsl(var(--card) / 0.68);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid hsl(var(--border) / 0.85);
+}
+
+.portfolio-gradient-text {
+  background: linear-gradient(135deg, #ffffff 0%, #f87171 50%, #fb7185 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:root:not(.dark) .portfolio-gradient-text {
+  background: linear-gradient(135deg, #0f172a 0%, #dc2626 55%, #b91c1c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }

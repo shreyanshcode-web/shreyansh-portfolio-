@@ -1,8 +1,10 @@
+"use client";
+
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import React from "react";
 import { Button } from "../ui/button";
-import { File, Github, Linkedin } from "lucide-react";
+import { FileText, Play } from "lucide-react";
 import {
   Tooltip,
   TooltipContent,
@@ -11,120 +13,146 @@ import {
 import { usePreloader } from "../preloader";
 import { BlurIn, BoxReveal } from "../reveal-animations";
 import ScrollDownIcon from "../scroll-down-icon";
-import { SiGithub, SiLinkedin } from "react-icons/si";
+import { SiGithub, SiLeetcode, SiLinkedin } from "react-icons/si";
 import { config } from "@/data/config";
+import projects from "@/data/projects";
+import { CERTIFICATIONS } from "@/data/certifications";
 
 const HeroSection = () => {
   const { isLoading } = usePreloader();
 
   return (
-    <section id="hero" className={cn("relative w-full h-screen")}>
-      <div className="grid md:grid-cols-2">
+    <section id="hero" className={cn("relative w-full min-h-screen flex flex-col justify-center")}>
+      <div className="grid md:grid-cols-2 max-w-7xl mx-auto w-full px-4 md:px-10">
         <div
           className={cn(
-            "h-[calc(100dvh-3rem)] md:h-[calc(100dvh-4rem)] z-[2]",
+            "min-h-[calc(100dvh-4rem)] z-[2]",
             "col-span-1",
-            "flex flex-col justify-start md:justify-center items-center md:items-start",
-            "pt-28 sm:pt-0 sm:pb-32 md:p-24 lg:p-40 xl:p-48"
+            "flex flex-col justify-center items-start",
+            "pt-24 pb-16"
           )}
         >
           {!isLoading && (
             <>
-              <div className="">
-                <BlurIn delay={0.7}>
-                  <p
-                    className={cn(
-                      "md:self-start mt-4 font-thin text-md text-neutral-500 dark:text-neutral-400 ml-3",
-                      "cursor-default font-display sm:text-xl md:text-xl whitespace-nowrap bg-clip-text "
-                    )}
-                  >
-                    Hi, I am
-                    <br className="md:hidden" />
-                  </p>
-                </BlurIn>
-                <BlurIn delay={1}>
-                  <Tooltip delayDuration={300}>
-                    <TooltipTrigger asChild>
-                      <h1
-                        className={cn(
-                          "font-thin text-6xl text-transparent text-neutral-800 ml-1 text-left",
-                          "cursor-default text-edge-outline font-display sm:text-7xl md:text-9xl "
-                        )}
-                      >
-                        {config.author.split(" ")[0]}
-                        <br className="md:block hiidden" />
-                        {config.author.split(" ")[1]}
-                        {/* PLEASE hello??
+              <BlurIn delay={0.3}>
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-red-500/30 bg-red-500/10 text-red-500 dark:text-red-400 text-xs font-mono mb-4">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  B.Tech CSE · Expected 2028 · Open to 2027 Internships
+                </div>
+              </BlurIn>
 
-                        <br className="md:block hiidden" />
-                        UNMUTE ME 😢😢 */}
-                      </h1>
-                    </TooltipTrigger>
-                    <TooltipContent
-                      side="top"
-                      className="dark:bg-white dark:text-black"
+              <BlurIn delay={0.5}>
+                <p className="font-mono text-sm md:text-base text-neutral-500 dark:text-neutral-400 mb-1">
+                  Hi, I am
+                </p>
+              </BlurIn>
+
+              <BlurIn delay={0.7}>
+                <Tooltip delayDuration={300}>
+                  <TooltipTrigger asChild>
+                    <h1
+                      className={cn(
+                        "text-6xl sm:text-7xl md:text-8xl lg:text-9xl leading-[0.95] text-left cursor-default",
+                        "font-display text-neutral-900 dark:text-white tracking-tight"
+                      )}
                     >
-                      theres something waiting for you in devtools
-                    </TooltipContent>
-                  </Tooltip>
-                </BlurIn>
-                {/* <div className="md:block hidden bg-gradient-to-r from-zinc-300/0 via-zinc-300/50 to-zinc-300/0 w-screen h-px animate-fade-right animate-glow" /> */}
-                <BlurIn delay={1.2}>
-                  <p
-                    className={cn(
-                      "md:self-start md:mt-4 font-thin text-md text-neutral-500 dark:text-neutral-400 ml-3",
-                      "cursor-default font-display sm:text-xl md:text-xl whitespace-nowrap bg-clip-text "
-                    )}
+                      {config.author.split(" ")[0]}
+                      <br />
+                      <span className="portfolio-gradient-text">
+                        {config.author.split(" ")[1]}
+                      </span>
+                    </h1>
+                  </TooltipTrigger>
+                  <TooltipContent
+                    side="top"
+                    className="dark:bg-white dark:text-black font-mono text-xs"
                   >
-                    Aspiring Data Scientist | Python Developer
-                  </p>
-                </BlurIn>
-              </div>
-              <div className="mt-8 md:ml-2 flex flex-col gap-3">
-                <Link
-                  href={
-                    ""
-                  }
-                  target="_blank"
-                  className="flex-1"
-                >
-                  <BoxReveal delay={2} width="100%" >
-                    <Button className="flex items-center gap-2 w-full">
-                      <File size={24} />
-                      <p>Resume</p>
-                    </Button>
-                  </BoxReveal>
-                </Link>
-                <div className="md:self-start flex gap-3">
-                  <Tooltip delayDuration={300}>
-                    <TooltipTrigger asChild>
-                      <Link href={"#contact"}>
-                        <Button
-                          variant={"outline"}
-                          className="block w-full overflow-hidden"
-                        >
-                          Hire Me
-                        </Button>
-                      </Link>
-                    </TooltipTrigger>
-                    <TooltipContent side="bottom">
-                      <p>pls 🥹 🙏</p>
-                    </TooltipContent>
-                  </Tooltip>
-                  <Link
-                    href={config.social.github}
-                    target="_blank"
-                  >
-                    <Button variant={"outline"}>
-                      <SiGithub size={24} />
+                    Try pressing keys on the 3D keyboard below ↓
+                  </TooltipContent>
+                </Tooltip>
+              </BlurIn>
+
+              <BlurIn delay={0.9}>
+                <p className="mt-4 font-sans font-medium text-base md:text-lg text-neutral-600 dark:text-neutral-300 max-w-xl leading-relaxed">
+                  AI/ML Engineer · Agentic AI Developer · Full-Stack Builder.
+                  Shipping autonomous LLM harnesses, graph-memory engines, and
+                  production web systems.
+                </p>
+              </BlurIn>
+
+              {/* Stats KPI Strip */}
+              <BlurIn delay={1.05}>
+                <div className="mt-6 grid grid-cols-3 gap-3 w-full max-w-md">
+                  <div className="portfolio-glass rounded-xl px-3.5 py-2.5">
+                    <p className="text-xl md:text-2xl font-display text-neutral-900 dark:text-white">
+                      {projects.length}
+                    </p>
+                    <p className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400">
+                      Projects
+                    </p>
+                  </div>
+                  <div className="portfolio-glass rounded-xl px-3.5 py-2.5">
+                    <p className="text-xl md:text-2xl font-display text-neutral-900 dark:text-white">
+                      {CERTIFICATIONS.length}
+                    </p>
+                    <p className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400">
+                      Certs
+                    </p>
+                  </div>
+                  <div className="portfolio-glass rounded-xl px-3.5 py-2.5">
+                    <p className="text-xl md:text-2xl font-display text-red-500">
+                      Top 27
+                    </p>
+                    <p className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400">
+                      FlutterFlow
+                    </p>
+                  </div>
+                </div>
+              </BlurIn>
+
+              {/* CTAs */}
+              <div className="mt-7 flex flex-col gap-3 w-full max-w-md">
+                <div className="flex flex-wrap gap-3">
+                  <Link href={config.resumeUrl} target="_blank" className="flex-1 min-w-[140px]">
+                    <BoxReveal delay={1.2} width="100%">
+                      <Button className="flex items-center gap-2 w-full bg-red-600 hover:bg-red-700 text-white font-sans font-semibold">
+                        <FileText size={16} />
+                        Download CV
+                      </Button>
+                    </BoxReveal>
+                  </Link>
+                  <Link href="/sandbox" className="flex-1 min-w-[140px]">
+                    <BoxReveal delay={1.3} width="100%">
+                      <Button
+                        variant="outline"
+                        className="flex items-center gap-2 w-full portfolio-glass font-sans font-semibold hover:border-red-500/60"
+                      >
+                        <Play size={15} className="text-red-500" />
+                        Open Sandbox
+                      </Button>
+                    </BoxReveal>
+                  </Link>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <Link href="#contact">
+                    <Button variant="outline" size="sm" className="portfolio-glass font-sans">
+                      Hire Me
                     </Button>
                   </Link>
-                  <Link
-                    href={config.social.linkedin}
-                    target="_blank"
-                  >
-                    <Button variant={"outline"}>
-                      <SiLinkedin size={24} />
+                  <Link href={config.social.github} target="_blank" aria-label="GitHub">
+                    <Button variant="outline" size="sm" className="portfolio-glass px-3">
+                      <SiGithub size={16} />
+                    </Button>
+                  </Link>
+                  <Link href={config.social.linkedin} target="_blank" aria-label="LinkedIn">
+                    <Button variant="outline" size="sm" className="portfolio-glass px-3">
+                      <SiLinkedin size={16} />
+                    </Button>
+                  </Link>
+                  <Link href={config.social.leetcode} target="_blank" aria-label="LeetCode">
+                    <Button variant="outline" size="sm" className="portfolio-glass px-3">
+                      <SiLeetcode size={16} />
                     </Button>
                   </Link>
                 </div>
@@ -132,9 +160,9 @@ const HeroSection = () => {
             </>
           )}
         </div>
-        <div className="grid col-span-1"></div>
+        <div className="hidden md:block col-span-1" />
       </div>
-      <div className="absolute bottom-10 left-[50%] translate-x-[-50%]">
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-[2]">
         <ScrollDownIcon />
       </div>
     </section>
