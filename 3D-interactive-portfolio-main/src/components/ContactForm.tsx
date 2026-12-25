@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { useToast } from "./ui/use-toast";
 import { Button } from "./ui/button";
 import { useRouter } from "next/navigation";
+import { config } from "@/data/config";
 
 const ContactForm = () => {
   const [fullName, setFullName] = React.useState("");
@@ -51,8 +52,14 @@ const ContactForm = () => {
           }),
         });
       }
-      const data = await res.json();
-      if (!res.ok || data.error) throw new Error(data.error || "Request failed");
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.error) {
+        throw new Error(
+          typeof data.error === "string"
+            ? data.error
+            : `Email service is currently offline (${res.status}).`
+        );
+      }
       toast({
         title: "Thank you!",
         description: "I'll get back to you as soon as possible.",
@@ -68,11 +75,15 @@ const ContactForm = () => {
         clearTimeout(timer);
       }, 1000);
     } catch (err) {
+      const detail =
+        err instanceof Error && err.message
+          ? err.message
+          : "Unable to reach the contact backend.";
       toast({
-        title: "Error",
-        description: "Something went wrong! Please check the fields.",
+        title: "Could not send message",
+        description: `${detail} You can also email me directly at ${config.email}.`,
         className: cn(
-          "top-0 w-full flex justify-center fixed md:max-w-7xl md:top-4 md:right-4"
+          "top-0 w-full flex justify-center fixed md:max-w-xl md:top-4 md:right-4"
         ),
         variant: "destructive",
       });
@@ -108,7 +119,7 @@ const ContactForm = () => {
       <div className="grid w-full gap-1.5 mb-4">
         <Label htmlFor="content">Your Message</Label>
         <Textarea
-          placeholder="Tell me about about your project,"
+          placeholder="Tell me about your project..."
           id="content"
           required
           value={message}

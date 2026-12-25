@@ -15,7 +15,6 @@ const Email = z.object({
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    console.log(body);
     const {
       success: zodSuccess,
       data: zodData,
@@ -26,14 +25,17 @@ export async function POST(req: Request) {
 
     if (!RESEND_KEY) {
       return Response.json(
-        { error: "Server email is not configured. Please contact me directly via email." },
-        { status: 500 }
+        {
+          error:
+            "Server email is not configured. Please contact me directly via email.",
+        },
+        { status: 503 }
       );
     }
 
     const resend = new Resend(RESEND_KEY);
     const { data: resendData, error: resendError } = await resend.emails.send({
-      from: "Porfolio <onboarding@resend.dev>",
+      from: "Portfolio <onboarding@resend.dev>",
       to: [config.email],
       subject: "Contact me from portfolio",
       react: EmailTemplate({
